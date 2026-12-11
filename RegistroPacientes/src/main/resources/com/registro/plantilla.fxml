@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import javafx.collections.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane minHeight="499.0" minWidth="613.0" prefHeight="499.0" prefWidth="888.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.registro.controller.Controller">
+
+   <top>
+      <Label text="Registro de Pacientes y Consultas" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+         </padding>
+      </Label>
+   </top>
+
+   <left>
+      <VBox prefHeight="320.0" prefWidth="250.0" spacing="6.0" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+         </padding>
+         <children>
+            <Label text="Datos del Paciente" />
+            <TextField fx:id="txtNombre" promptText="Nombre (sin números)" />
+            <TextField fx:id="txtApellido" promptText="Apellido (sin números)" />
+            <TextField fx:id="txtRut" promptText="RUT (ej: 12345678-9)" />
+            <TextField fx:id="txtTelefono" promptText="Teléfono (9 dígitos)" />
+            <TextField fx:id="txtEdad" promptText="Edad" />
+            <Label text="Previsión social" />
+            <ChoiceBox fx:id="cbPrevision" prefWidth="230.0">
+               <items>
+                  <FXCollections fx:factory="observableArrayList">
+                     <String fx:value="FONASA" />
+                     <String fx:value="ISAPRE" />
+                     <String fx:value="PARTICULAR" />
+                  </FXCollections>
+               </items>
+            </ChoiceBox>
+
+            <Separator />
+            <Label text="Datos de Consulta" />
+            <ComboBox fx:id="cbTipoConsulta" prefWidth="230.0" promptText="Tipo de consulta" />
+            <ComboBox fx:id="cbProfesional" prefWidth="230.0" promptText="Seleccionar profesional" />
+            <DatePicker fx:id="dpFecha" prefWidth="230.0" />
+            <HBox spacing="6.0">
+               <children>
+                  <TextField fx:id="txtHoraInicio" prefWidth="112.0" promptText="Inicio HH:MM" />
+                  <TextField fx:id="txtHoraFin" prefWidth="112.0" promptText="Fin HH:MM" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </left>
+
+   <right>
+      <VBox prefHeight="396.0" prefWidth="638.0" spacing="6.0" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="8.0" left="4.0" right="8.0" top="8.0" />
+         </padding>
+         <children>
+            <TextField fx:id="txtBuscarRut" promptText="Buscar paciente por RUT..." />
+            <TableView fx:id="tablaConsultas" prefHeight="285.0" prefWidth="496.0">
+               <columns>
+                  <TableColumn fx:id="colPaciente" prefWidth="181.0" text="Paciente" />
+                  <TableColumn fx:id="colProfesional" prefWidth="227.0" text="Profesional" />
+                  <TableColumn fx:id="colTipo" prefWidth="124.0" text="Tipo" />
+                  <TableColumn fx:id="colPrecio" prefWidth="93.0" text="Valor" />
+               </columns>
+            </TableView>
+         </children>
+      </VBox>
+   </right>
+
+   <bottom>
+      <VBox prefHeight="70.0" prefWidth="600.0" spacing="4.0" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="8.0" left="10.0" right="10.0" top="6.0" />
+         </padding>
+         <children>
+            <HBox spacing="8.0">
+               <children>
+                  <Button fx:id="btnGuardar" onAction="#onGuardar" text="Guardar Registro" />
+                  <Button fx:id="btnLimpiar" onAction="#onLimpiar" text="Limpiar" />
+                  <Button fx:id="btnEliminar" text="Eliminar Consulta" onAction="#onEliminar"/>
+               </children>
+            </HBox>
+            <Label fx:id="lblEstado" text="Listo." />
+         </children>
+      </VBox>
+   </bottom>
+</BorderPane>
